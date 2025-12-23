@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>GeoPortal Kecamatan Purbalingga</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI,sans-serif
+}
+body{
+  background:#f8fafc;
+  color:#0f172a
+}
+
+/* ANIMASI */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:18px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(15,23,42,.85);
+  backdrop-filter:blur(10px);
+  z-index:1000
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#ecfeff;
+  font-weight:700;
+  font-size:18px;
+}
+.menu{
+  display:flex;
+  gap:26px
+}
+.menu button{
+  background:none;
+  border:none;
+  color:#e2e8f0;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer
+}
+.menu button:hover,
+.menu button.active{
+  color:#22c55e
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:
+    linear-gradient(rgba(15,23,42,.55),rgba(15,23,42,.8)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  padding:0 80px
+}
+.hero-content{
+  max-width:760px;
+  color:white;
+  animation:fadeUp 1s ease
+}
+.hero-content h1{
+  font-size:48px;
+  margin-bottom:20px
+}
+.hero-content p{
+  font-size:18px;
+  line-height:1.8;
+  color:#e5e7eb
+}
+
+/* SECTION */
+.section{
+  padding:90px 80px
+}
+.section h2{
+  font-size:32px;
+  margin-bottom:20px;
+  color:#064e3b
+}
+.section p{
+  max-width:900px;
+  line-height:1.9;
+  color:#334155
+}
+
+/* CARD */
+.cards{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px
+}
+.card{
+  background:white;
+  border-radius:22px;
+  padding:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08)
+}
+.card i{
+  font-size:34px;
+  color:#22c55e
+}
+.card h3{
+  margin:12px 0
+}
+
+/* PAGE */
+.page{display:none}
+.page.active{display:block}
+
+/* MAP */
+.map{
+  width:100%;
+  height:360px;
+  border-radius:12px;
+  overflow:hidden;
+  margin:25px 0;
+  box-shadow:0 8px 25px rgba(0,0,0,.15)
+}
+.map iframe{
+  width:100%;
+  height:100%;
+  border:none
+}
+
+/* WISATA */
+.gallery{
+  margin-top:35px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px
+}
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  box-shadow:0 8px 25px rgba(0,0,0,.15)
+}
+.gallery-item img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  transition:.5s
+}
+.gallery-item:hover img{
+  transform:scale(1.1)
+}
+.gallery-caption{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.7));
+  color:white;
+  padding:14px;
+  font-weight:600
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">GeoPortal Purbalingga</div>
+  <div class="menu">
+    <button class="active" onclick="openPage('home',this)">Beranda</button>
+    <button onclick="openPage('kecamatan',this)">Peta Kecamatan</button>
+    <button onclick="openPage('desa',this)">Peta Desa</button>
+    <button onclick="openPage('wisata',this)">Wisata</button>
+    <button onclick="openPage('about',this)">Tentang</button>
+  </div>
+</div>
+
+<!-- BERANDA -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Lebih Mudah Memahami Wilayah Lewat Peta</h1>
+      <p>
+        GeoPortal Kecamatan Purbalingga menyajikan informasi spasial,
+        peta wilayah, dan potensi desa secara digital.
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Tentang GeoPortal</h2>
+    <p>
+      GeoPortal Kecamatan Purbalingga adalah sistem informasi geografis
+      berbasis web untuk menampilkan data wilayah secara visual dan informatif.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <i class="ri-map-pin-line"></i>
+        <h3>Kecamatan</h3>
+        <p>Peta administrasi kecamatan.</p>
+      </div>
+      <div class="card">
+        <i class="ri-home-4-line"></i>
+        <h3>Desa</h3>
+        <p>Peta desa dan kependudukan.</p>
+      </div>
+      <div class="card">
+        <i class="ri-landscape-line"></i>
+        <h3>Wisata</h3>
+        <p>Destinasi unggulan daerah.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KECAMATAN -->
+<div id="kecamatan" class="page section">
+  <h2>Peta Kecamatan Purbalingga</h2>
+  <div class="map">
+    <!-- Ganti src dengan hasil export QGIS -->
+    <iframe src=""></iframe>
+  </div>
+</div>
+
+<!-- DESA -->
+<div id="desa" class="page section">
+  <h2>Peta Desa Jatisaba</h2>
+  <div class="map">
+    <iframe src="index peta desa.html"></iframe>
+  </div>
+</div>
+
+<!-- ===== WISATA ===== -->
+ <div id="wisata" class="page section"> <h2>Tempat Wisata Purbalingga</h2> <p>Destinasi wisata alam dan keluarga unggulan di Kabupaten Purbalingga.</p>
+    <div class="gallery"> <div class="gallery-item"> <img src="https://travelspromo.com/wp-content/uploads/2022/02/Keindahan-Curug-Sumba-1-1200x897.jpg"> <div class="gallery-caption">Curug Sumba</div> </div>
+    <div class="gallery-item"> <img src="https://jejakpersepsi.com/wp-content/uploads/2024/12/goa-lawa-scaled.jpg"> <div class="gallery-caption">Goa Lawa</div>
+</div> <div class="gallery-item"> <img src="img/Owabong2.jpg"> <div class="gallery-caption">Owabong</div> </div> 
+<div class="gallery-item"> <img src="img/Sanggaluri_park.jpeg"> <div class="gallery-caption">Sanggaluri Park</div> </div>
+<div class="gallery-item"> <img src="img/kutawaba_flower.jpg"> <div class="gallery-caption">Kutabawa Rainbow Garden</div> </div>
+<div class="gallery-item"> <img src="img/D'las_serang.jpeg"> <div class="gallery-caption">D'Las Lembah Asri Serang</div> </div> <div class="gallery-item"><img src="img/curug_nagasari.jpg"> <div class="gallery-caption">Curug Nagasari</div> </div> <div class="gallery-item"> <img src="img/telaga_situtirta.jpg"> <div class="gallery-caption">Situ Tirta Marta Desa Karangcegak</div> </div> </div>
+  </div>
+</div>
+
+<!-- ===== TENTANG ===== -->
+ <div id="about" class="page section"> <h2>Tentang GeoPortal</h2>
+    <p> GeoPortal Kecamatan Purbalingga merupakan sistem informasi geografis berbasis web yang dikembangkan untuk menyajikan data wilayah secara visual dan informatif. <br><br> GeoPortal ini bertujuan untuk mendukung transparansi data, perencanaan pembangunan, serta memudahkan masyarakat dan pemerintah dalam mengakses informasi spasial secara cepat dan akurat.</p>
+    <div class="cards"> <div class="card"> <i class="ri-eye-line"></i> <h3>Visi</h3>
+        <p>Mewujudkan layanan informasi wilayah yang modern dan terbuka.</p> </div> <div class="card">
+            <i class="ri-hand-heart-line"></i> <h3>Manfaat</h3> <p>Mendukung pelayanan publik dan pengambilan keputusan.</p> </div> <div class="card"> <i class="ri-user-settings-line"></i> <h3>Pengguna</h3> <p>Masyarakat, mahasiswa, dan pemerintah daerah.</p> </div> </div> </div>
+
+<script>
+function openPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
